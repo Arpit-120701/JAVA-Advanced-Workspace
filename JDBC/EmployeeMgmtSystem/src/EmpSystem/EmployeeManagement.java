@@ -3,6 +3,7 @@ package EmpSystem;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Scanner;
 
@@ -91,6 +92,28 @@ public class EmployeeManagement {
 		{
 			System.out.println("Record Deleted !!");
 		}
+	}
+	
+	public void displayEmployee() throws ClassNotFoundException, SQLException
+	{
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/companydb",   "root","root");
+		String query = "SELECT * FROM EmployeeDetails WHERE Employee_id = ?";
+		PreparedStatement pmt = con.prepareStatement(query);
+		System.out.println("Enter Employee ID :");
+		int eid = sc.nextInt();
+		pmt.setInt(1, eid); 
+		ResultSet rs = pmt.executeQuery();
+		while(rs.next())
+		{
+			System.out.println(rs.getInt(1));
+			System.out.println(rs.getString(2));
+			System.out.println(rs.getString(3));
+			System.out.println(rs.getInt(4));
+		}
+		con.close();
+		
+		
 	}
 
 }
