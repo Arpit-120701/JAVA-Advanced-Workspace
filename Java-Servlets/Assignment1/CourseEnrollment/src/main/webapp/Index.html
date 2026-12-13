@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>	Course Enrollment </title>
+</head>
+<body>
+
+<center>
+<h1>Student Enrollment for Diploma Course </h1>
+<br /> 
+<form method="post" action="enrol" >
+
+Student Name : <input type="text" name="studentname" />
+<br />
+<br />
+Student registration ID : <input name="studentregid" type = "text" />
+<br />
+<br />
+Student Active Email ID  : <input name="email" type="email" placeholder="...@gmail.com" />
+<br />
+<br />
+Select Course :
+<select name="course" >
+<option value="java"> Java </option>
+<option value="python"> Python </option>
+<option value="DataScience"> Data Science </option>
+<option value="bigdata"> Big Data </option>
+
+</select>
+<br />
+Student Mobile Number : <input type="text" name="number" />
+<br/>
+<br />
+Mode of Course : <input type="radio" name="mode" value="online" />Online
+
+ <input type="radio" name="mode" value="oncenter" />On Center
+ <br/>
+ <br />
+ 
+ Preferred Time Slot :
+ <select name="timeslot" >
+<option value="evening"> Evening Session </option>
+<option value="morning"> Morning Session </option>
+
+
+</select>
+<br />
+<br />
+ 
+ <input type="submit" name="submit" value="Submit" />
+ 	
+</form>
+
+</center>
+</body>
+</html>

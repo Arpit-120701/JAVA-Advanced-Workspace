@@ -12,6 +12,7 @@
 bin/
 target/
 build/
+Notes/
 
 # Log files
 *.log
