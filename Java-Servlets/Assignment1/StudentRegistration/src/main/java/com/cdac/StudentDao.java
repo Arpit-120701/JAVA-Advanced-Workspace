@@ -3,7 +3,10 @@ package com.cdac;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class StudentDao {
 	
@@ -28,6 +31,37 @@ public class StudentDao {
 		
 	}
 	
+	public List<Student> getAllStudents() throws SQLException
+	{
+		List<Student> list = new ArrayList<>();
+		
+		String sql ="Select * from studentmarks";
+		
+		PreparedStatement pmt = con.prepareStatement(sql);
+		
+		ResultSet rs  = pmt.executeQuery();
+		
+		while(rs.next()) 
+		{
+			Student s  = new Student();
+			s.setId(rs.getInt("Student_id"));
+			s.setName(rs.getString("Student_name"));
+			s.setCourse(rs.getString("Course"));
+			s.setMarks(rs.getInt("Marks"));
+			
+			list.add(s);
+			
+		}
+		
+		rs.close();
+		pmt.close();
+		con.close();
+		
+		return list;
+		
+	}
+
+
 	
 	
 
