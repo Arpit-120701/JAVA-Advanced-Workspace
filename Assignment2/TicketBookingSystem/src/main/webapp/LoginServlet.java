@@ -19,7 +19,7 @@ public class LoginServlet extends HttpServlet {
 		String username= request.getParameter("username");
 		String password = request.getParameter("password");
 		
-		if(password.equals("arpi123") && username.equals("admin"))
+		if(password.equals("admin") && username.equals("admin"))
 		{
 			response.sendRedirect("Register.html");
 		}

@@ -1,5 +1,6 @@
 package main.webapp;
 
+import java.sql.Date;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -7,14 +8,16 @@ public class Bookings
 {
 	public int customerId;
 	public String customerName;
-	public int mobileNumber;
-	public String movieName;
+	public Long mobileNumber;
+	public String movieName;  
 	public LocalDate  showDate;
 	public LocalTime showTime;
 	public int noOfSeats;
 	public String seatCategory;
 	
-	public Bookings(int customerId, String customerName, int mobileNumber, String movieName, LocalDate showDate,
+	public Bookings() {};
+	
+	public Bookings(int customerId, String customerName, Long mobileNumber, String movieName, LocalDate showDate,
 			LocalTime showTime, int noOfSeats, String seatCategory) {
 		super();
 		this.customerId = customerId;
@@ -43,11 +46,11 @@ public class Bookings
 		this.customerName = customerName;
 	}
 
-	public int getMobileNumber() {
+	public Long getMobileNumber() {
 		return mobileNumber;
 	}
 
-	public void setMobileNumber(int mobileNumber) {
+	public void setMobileNumber(Long mobileNumber) {
 		this.mobileNumber = mobileNumber;
 	}
 
